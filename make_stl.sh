@@ -1,0 +1,1 @@
+openscad -o out.stl --export-format binstl gridlock.scad 2> log.txt
