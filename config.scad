@@ -17,4 +17,4 @@ $pipe_id = 3;
 $spacing = 50;
 
 // layer XY sizes
-$layer_sizes = [2, 4, 4, 2];
+$layer_sizes = [4, 8, 12, 12, 12, 8, 4];

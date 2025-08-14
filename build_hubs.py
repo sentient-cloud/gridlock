@@ -48,14 +48,11 @@ def all_90_rotations():
     for axis in permutations([0, 1, 2]):
         for signs in product([1, -1], repeat=3):
             if signs[0] * signs[1] * signs[2] == 1:
-                yield lambda p: (p[axis[0]] * signs[0], p[axis[1]] * signs[1], p[axis[2]] * signs[2])
+                yield lambda p, axis=axis, signs=signs: (p[axis[0]] * signs[0], p[axis[1]] * signs[1], p[axis[2]] * signs[2])
 
 
 def rotate_vectors(vectors: set[tuple[float, float, float]]) -> list[set[tuple[float, float, float]]]:
-    result = []
-    for rotator in all_90_rotations():
-        result.append({rotator(vec) for vec in vectors})
-    return result
+    return [{rotator(vec) for vec in vectors} for rotator in all_90_rotations()]
 
 
 def vector_to_letter(v: tuple[float, float, float]) -> str:
@@ -139,8 +136,6 @@ for line in str(p, "utf-8").splitlines():
     if key is None:
         letters = dirs_to_config_letters(dirs)
         key = tuple(letters)
-
-    print(key)
 
     # new key, save the x_dirs and y_dirs
     if key not in instances:
@@ -239,7 +234,7 @@ diag_connector_length = 0
 connector_diameter = 0
 pin_diameter = 0
 pin_length = 0
-pin_tolerance = 0.15
+pin_tolerance = 0.2
 
 # parse the config.scad file for unknown values
 with open("config.scad", "r") as f:
@@ -266,8 +261,8 @@ if vert_len == 0 or pin_length == 0 or connector_diameter == 0 or pin_diameter =
 
 connector_length = spacing - vert_len * 2 - pin_tolerance
 diag_connector_length = spacing * math.sqrt(2) - 2 * (vert_len + math.sqrt(2) * vert_len - vert_len - connector_diameter / 2) - pin_tolerance
-pin_length = pin_length - pin_tolerance * 4
-pin_diameter = pin_diameter - pin_tolerance
+pin_length = pin_length - pin_tolerance * 2
+pin_diameter = pin_diameter - pin_tolerance * 2
 
 print(f"connector_length = {connector_length}")
 print(f"diag_connector_length = {diag_connector_length}")
